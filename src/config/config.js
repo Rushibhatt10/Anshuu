@@ -8,9 +8,19 @@ const captions = [
   'always worth replaying', 'one more for the memories',
 ];
 
-const photoExtensions = [
-  'webp', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg',
-  'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg', 'jpg',
+const photoFiles = [
+  'WhatsApp Image 2026-08-27 at 20.23.36.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.14.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.16 (1).jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.16.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.17.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.18 (1).jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.18.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.19.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.20 (1).jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.20.jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.21 (1).jpeg',
+  'WhatsApp Image 2026-08-27 at 20.27.21.jpeg',
 ];
 
 export const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -59,8 +69,8 @@ const config = {
       glow: 'Dream Glow',
     },
   },
-  photos: photoExtensions.map((extension, index) => ({
-    src: assetUrl(`photos/photo${String(index + 1).padStart(2, '0')}.${extension}`),
+  photos: photoFiles.map((filename, index) => ({
+    src: assetUrl(`photos/${encodeURIComponent(filename)}`),
     alt: `Memory ${index + 1}`,
     caption: captions[index],
   })),
